@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'projects_view.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -14,6 +15,11 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    
+    // Show Projects view when index 1 is selected
+    if (_selectedIndex == 1) {
+      return const ProjectsView();
+    }
     
     return Scaffold(
       backgroundColor: colorScheme.surface,
